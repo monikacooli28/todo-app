@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>TODO App</h2>
+
+<input id="task">
+<button onclick="addTask()">Add</button>
+
+<ul id="list"></ul>
+
+<script>
+async function load() {
+    const res = await fetch("/todos");
+    const data = await res.json();
+
+    document.getElementById("list").innerHTML =
+        data.map(t => `<li>${t}</li>`).join("");
+}
+
+async function addTask() {
+    const task = document.getElementById("task").value;
+
+    await fetch("/add", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({ task })
+    });
+
+    load();
+}
+
+load();
+</script>
+
+</body>
+</html>
